@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Music Website</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #ff0080;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff3399;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎵 My Flask Music Website 🎵</h1>
+
+    <!-- Background Music -->
+    <audio autoplay loop muted id="bgMusic">
+        <source src="{{ url_for('static', filename='music/apt.mp3') }}" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <!-- Start Music Button -->
+    <button onclick="startMusic()">
+        Enter Website
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        function startMusic() {
+            const music = document.getElementById("bgMusic");
+
+            music.muted = false;
+
+            music.play()
+                .then(() => {
+                    console.log("Music started");
+                })
+                .catch((error) => {
+                    console.log("Autoplay blocked:", error);
+                });
+        }
+    </script>
+
+</body>
+</html>
